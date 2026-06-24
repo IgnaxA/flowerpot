@@ -1,13 +1,17 @@
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
+group = "org.pik"
+version = "1.0-SNAPSHOT"
+
 plugins {
   java
 
   this.alias(libs.plugins.spring.boot)
 }
 
-group = "org.pik"
-version = "1.0-SNAPSHOT"
+repositories {
+  this.mavenCentral()
+}
 
 java {
   toolchain {
@@ -19,15 +23,14 @@ springBoot {
   this.mainClass = "org.pik.FlowerpotCore"
 }
 
-repositories {
-  this.mavenCentral()
-}
-
 dependencies {
   this.implementation(this.platform(SpringBootPlugin.BOM_COORDINATES))
 
+  this.implementation(libs.commons.lang3)
+  this.implementation(libs.lombok)
+
   this.implementation(libs.spring.boot.starter)
-  this.implementation(libs.spring.boot.starter.web)
+  this.implementation(libs.spring.boot.starter.webmvc)
 
   this.testImplementation(libs.spring.boot.starter.test)
 }
