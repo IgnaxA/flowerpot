@@ -25,14 +25,28 @@ springBoot {
 
 dependencies {
   this.implementation(this.platform(SpringBootPlugin.BOM_COORDINATES))
-
-  this.implementation(libs.commons.lang3)
-  this.implementation(libs.lombok)
+  this.annotationProcessor(libs.lombok)
 
   this.implementation(libs.spring.boot.starter)
   this.implementation(libs.spring.boot.starter.webmvc)
+  this.implementation(libs.spring.boot.starter.data.jdbc)
+  this.implementation(libs.spring.boot.starter.liquibase)
+
+  this.implementation(libs.commons.lang3)
+
+  this.compileOnly(libs.lombok)
+
+  this.runtimeOnly(libs.postgresql)
+
 
   this.testImplementation(libs.spring.boot.starter.test)
+
+  this.testCompileOnly(libs.lombok)
+  this.testAnnotationProcessor(libs.lombok)
+}
+
+tasks.compileJava {
+  options.compilerArgs.add("--enable-preview")
 }
 
 tasks.test {
