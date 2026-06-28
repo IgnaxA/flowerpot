@@ -5,12 +5,12 @@ import org.pik.core.need.watering.WateringInterval;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-public class FlowerWatering implements Watering {
+public class PlantWatering implements Watering {
   private final LocalDateTime lastWateringTime;
   private final WateringInterval wateringInterval;
 
-  public FlowerWatering(LocalDateTime lastWateringTime,
-                        WateringInterval wateringInterval) {
+  public PlantWatering(LocalDateTime lastWateringTime,
+                       WateringInterval wateringInterval) {
     this.lastWateringTime = lastWateringTime;
     this.wateringInterval = wateringInterval;
   }

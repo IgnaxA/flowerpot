@@ -4,18 +4,18 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-  <!-- TODO: flower and watering + linking to members and households -->
   <changeSet id="0000000001_INIT_TABLES" author="IgnaxA" >
     <createTable tableName="user" >
       <column name="id" type="bigint" autoIncrement="true" >
         <constraints primaryKey="true" primaryKeyName="pk_user_id" />
       </column>
 
-      <column name="login" type="varchar(50)" >
-        <constraints unique="true" uniqueConstraintName="u_user_login" nullable="false" notNullConstraintName="nn_user_login" />
+      <column name="login" type="varchar(100)" >
+        <constraints nullable="false" notNullConstraintName="nn_user_login"
+                     unique="true" uniqueConstraintName="u_user_login" />
       </column>
 
-      <column name="password" type="varchar(100)" >
+      <column name="password" type="varchar(1024)" >
         <constraints nullable="false" notNullConstraintName="nn_user_password"  />
       </column>
     </createTable>
@@ -30,7 +30,8 @@
       <column name="surname" type="varchar(100)" />
 
       <column name="user_id" type="bigint" >
-        <constraints nullable="false" notNullConstraintName="nn_member_user_id" />
+        <constraints nullable="false" notNullConstraintName="nn_member_user_id"
+                     unique="true" uniqueConstraintName="u_member_user_id" />
       </column>
     </createTable>
 
@@ -38,6 +39,8 @@
       <column name="id" type="bigint" autoIncrement="true" >
         <constraints primaryKey="true" primaryKeyName="pk_household_id" />
       </column>
+
+      <column name="name" type="varchar(200)" />
     </createTable>
 
     <createTable tableName="household_member">
@@ -47,6 +50,70 @@
 
       <column name="member_id" type="bigint" >
         <constraints nullable="false" notNullConstraintName="nn_household_member_member_id" />
+      </column>
+
+      <column name="member_privelege_id" type="bigint" >
+        <constraints nullable="false" notNullConstraintName="nn_household_member_member_privelege_id" />
+      </column>
+    </createTable>
+
+    <createTable tableName="member_privilege">
+      <column name="id" type="bigint" autoIncrement="true">
+        <constraints primaryKey="true" primaryKeyName="pk_member_privilege_id" />
+      </column>
+
+      <column name="identifier" type="varchar(50)" >
+        <constraints nullable="false" notNullConstraintName="nn_member_privilege_identifier" />
+      </column>
+    </createTable>
+
+    <createTable tableName="plant">
+      <column name="id" type="bigint" autoIncrement="true" >
+        <constraints primaryKey="true" primaryKeyName="pk_plant_id" />
+      </column>
+
+      <column name="name" type="varchar(300)">
+        <constraints nullable="false" notNullConstraintName="nn_plant_name" />
+      </column>
+
+      <column name="plant_type_id" type="bigint">
+        <constraints nullable="false" notNullConstraintName="nn_plant_plant_type_id" />
+      </column>
+    </createTable>
+
+    <createTable tableName="plant_type">
+      <column name="id" type="bigint" autoIncrement="true" >
+        <constraints primaryKey="true" primaryKeyName="pk_plant_type_id" />
+      </column>
+
+      <column name="identifier">
+        <constraints nullable="false" notNullConstraintName="nn_plant_type_identifier"
+                     unique="true" uniqueConstraintName="u_plant_type_identifier" />
+      </column>
+    </createTable>
+
+    <createTable tableName="household_plant">
+      <column name="id" type="bigint" autoIncrement="true">
+        <constraints primaryKey="true" primaryKeyName="pk_household_plant_id" />
+      </column>
+
+      <column name="household_id" type="bigint" >
+        <constraints nullable="false" notNullConstraintName="nn_household_plant_household_id" />
+      </column>
+
+      <column name="plant_id" type="bigint" >
+        <constraints nullable="false" notNullConstraintName="nn_household_plant_plant_id"
+                     unique="true" uniqueConstraintName="u_household_plant_plant_id" />
+      </column>
+    </createTable>
+
+    <createTable tableName="household_plant_responsible_member">
+      <column name="id" type="bigint" autoIncrement="true">
+        <constraints primaryKey="true" primaryKeyName="pk_household_plant_responsible_member_id" />
+      </column>
+
+      <column name="household_member_id" type="bigint" >
+        <constraints nullable="false" notNullConstraintName="nn_household_plant_responsible_member_household_member_id" />
       </column>
     </createTable>
   </changeSet>
@@ -71,6 +138,34 @@
                              constraintName="fk_household_member_member_id"
                              referencedTableName="member"
                              referencedColumnNames="id"
+                             onDelete="NO ACTION" />
+
+    <addForeignKeyConstraint baseTableName="household_member"
+                             baseColumnNames="member_privelege_id"
+                             constraintName="fk_household_member_member_privelege_id"
+                             referencedTableName="member_privilege"
+                             referencedColumnNames="id"
+                             onDelete="NO ACTION" />
+
+    <addForeignKeyConstraint baseTableName="plant"
+                             baseColumnNames="plant_type_id"
+                             constraintName="fk_plant_plant_type_id"
+                             referencedTableName="plant_type"
+                             referencedColumnNames="id"
+                             onDelete="NO ACTION" />
+
+    <addForeignKeyConstraint baseTableName=""
+                             baseColumnNames=""
+                             constraintName=""
+                             referencedTableName=""
+                             referencedColumnNames=""
+                             onDelete="NO ACTION" />
+
+    <addForeignKeyConstraint baseTableName=""
+                             baseColumnNames=""
+                             constraintName=""
+                             referencedTableName=""
+                             referencedColumnNames=""
                              onDelete="NO ACTION" />
   </changeSet>
 </databaseChangeLog>

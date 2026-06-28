@@ -1,4 +1,4 @@
-package org.pik.core.flower;
+package org.pik.core.plant;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -9,26 +9,26 @@ import java.util.Objects;
 
 @Getter
 @Builder(builderClassName = "Builder", buildMethodName = "build")
-public class Flower {
+public class Plant {
   private String name;
-  private FlowerType flowerType;
+  private PlantType plantType;
   private Pot pot;
 
-  private Flower(final String name,
-                 final FlowerType flowerType,
-                 final Pot pot) {
+  private Plant(final String name,
+                final PlantType plantType,
+                final Pot pot) {
     this.name = name;
-    this.flowerType = flowerType;
+    this.plantType = plantType;
     this.pot = pot;
   }
 
   public static class Builder {
-    public Flower build() {
+    public Plant build() {
       StringUtils.isNotEmpty(this.name);
       Objects.requireNonNull(this.flowerType);
       Objects.requireNonNull(this.pot);
 
-      return new Flower(
+      return new Plant(
         this.name,
         this.flowerType,
         this.pot
