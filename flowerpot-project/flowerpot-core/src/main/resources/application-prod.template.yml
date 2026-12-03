@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url:
+    username:
+    password:
+  liquibase:
+    enabled: true
+    change-log: classpath:/migration/master.xml

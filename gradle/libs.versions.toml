@@ -1,14 +1,19 @@
 [versions]
 spring-boot = "4.1.0"
-apache-commons-lang3 = "3.20.0"
+commons-lang3 = "3.20.0"
+lombok = "1.18.46"
 
 [libraries]
 spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
-lombok = { module = "org.projectlombok:lombok" }
+spring-boot-starter-data-jdbc = { module = "org.springframework.boot:spring-boot-starter-data-jdbc" }
+spring-boot-starter-liquibase = { module = "org.springframework.boot:spring-boot-starter-liquibase" }
+postgresql = { module = "org.postgresql:postgresql" }
 
-commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "apache-commons-lang3" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
